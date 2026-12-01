@@ -545,7 +545,15 @@ services:
       # Use named volume to persist pgsodium decryption key between restarts
       - db-config:/etc/postgresql-custom
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      test:
+        [
+        "CMD",
+        "pg_isready",
+        "-U",
+        "postgres",
+        "-h",
+        "localhost"
+        ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -558,7 +566,8 @@ services:
       PGDATABASE: ${POSTGRES_DB}
       POSTGRES_DB: ${POSTGRES_DB}
       JWT_EXP: ${JWT_EXPIRY}
-    command: [
+    command:
+      [
         "postgres",
         "-c",
         "config_file=/etc/postgresql/postgresql.conf",
@@ -589,7 +598,7 @@ services:
         ]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
     depends_on:
       db:
         condition: service_healthy
