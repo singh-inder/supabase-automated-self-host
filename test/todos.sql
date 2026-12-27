@@ -15,6 +15,9 @@ create policy "Individuals can update their own {{tableName}}" on {{tableName}} 
 create policy "Individuals can delete their own {{tableName}}" on {{tableName}} for
     delete using ((select auth.uid()) = user_id);
 
+grant select on public.{{tableName}} to anon;
+grant select, insert, update, delete on public.{{tableName}} to authenticated;
+grant select, insert, update, delete on public.{{tableName}} to service_role;
 
 -- https://supabase.com/docs/guides/realtime/subscribing-to-database-changes#enable-postgres-changes
 BEGIN;
